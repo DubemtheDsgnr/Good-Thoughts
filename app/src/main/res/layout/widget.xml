@@ -13,9 +13,9 @@
         android:gravity="center_vertical">
 
         <ImageView
-            android:layout_width="22dp"
-            android:layout_height="22dp"
-            android:src="@drawable/ic_leaf"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:src="@drawable/ic_logo"
             android:contentDescription="@null" />
 
         <TextView
@@ -24,9 +24,9 @@
             android:layout_weight="1"
             android:layout_marginStart="8dp"
             android:text="@string/widget_title"
-            android:textColor="@color/forest"
+            android:textColor="@color/orange_deep"
             android:textSize="13sp"
-            android:textStyle="bold" />
+            android:fontFamily="@font/inter_bold" />
 
         <TextView
             android:id="@+id/next"
@@ -40,7 +40,7 @@
             android:text="@string/next"
             android:textColor="#FFFFFF"
             android:textSize="13sp"
-            android:textStyle="bold" />
+            android:fontFamily="@font/inter_bold" />
     </LinearLayout>
 
     <LinearLayout
@@ -57,7 +57,7 @@
             android:layout_height="0dp"
             android:layout_weight="1"
             android:ellipsize="end"
-            android:fontFamily="serif"
+            android:fontFamily="@font/inter_semibold"
             android:gravity="center_vertical"
             android:lineSpacingMultiplier="1.15"
             android:textColor="@color/ink"
@@ -68,8 +68,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingTop="6dp"
-            android:textColor="@color/green"
+            android:textColor="@color/orange"
             android:textSize="14sp"
-            android:textStyle="bold" />
+            android:fontFamily="@font/inter_bold" />
     </LinearLayout>
 </LinearLayout>

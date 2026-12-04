@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="green">#FF2F7D4F</color>
-    <color name="forest">#FF1F5E3A</color>
-    <color name="ink">#FF17351F</color>
-    <color name="mist">#FFEEF6EC</color>
+    <color name="orange">#FFE8650F</color>
+    <color name="orange_deep">#FFB84A06</color>
+    <color name="ink">#FF2B1A0E</color>
+    <color name="cream">#FFFFF4EA</color>
+    <color name="dawn">#FFFFF3DC</color>
 </resources>
