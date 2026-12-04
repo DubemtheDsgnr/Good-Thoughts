@@ -24,7 +24,7 @@
             android:layout_weight="1"
             android:layout_marginStart="8dp"
             android:text="@string/widget_title"
-            android:textColor="@color/orange_deep"
+            android:textColor="@color/green_deep"
             android:textSize="13sp"
             android:fontFamily="@font/inter_bold" />
 
@@ -68,7 +68,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingTop="6dp"
-            android:textColor="@color/orange"
+            android:textColor="@color/green"
             android:textSize="14sp"
             android:fontFamily="@font/inter_bold" />
     </LinearLayout>

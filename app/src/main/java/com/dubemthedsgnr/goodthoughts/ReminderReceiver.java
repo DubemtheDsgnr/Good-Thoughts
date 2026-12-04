@@ -21,7 +21,7 @@ public class ReminderReceiver extends BroadcastReceiver {
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         Notification n = new Notification.Builder(context, Reminders.CHANNEL)
                 .setSmallIcon(R.drawable.ic_notify)
-                .setColor(0xFFE8650F)
+                .setColor(0xFF1F8A4C)
                 .setContentTitle(verse[1])
                 .setContentText(verse[0])
                 .setStyle(new Notification.BigTextStyle().bigText(verse[0]))
