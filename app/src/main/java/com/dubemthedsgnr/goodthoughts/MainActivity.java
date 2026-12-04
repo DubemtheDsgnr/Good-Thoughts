@@ -2,7 +2,6 @@ package com.dubemthedsgnr.goodthoughts;
 
 import android.Manifest;
 import android.app.Activity;
-import android.content.Context;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
@@ -25,7 +24,7 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(true);
         web.setWebViewClient(new WebViewClient());
-        web.addJavascriptInterface(new Bridge(getApplicationContext()), "GoodThoughtsAndroid");
+        web.addJavascriptInterface(new Bridge(), "GoodThoughtsAndroid");
 
         if (savedInstanceState != null) web.restoreState(savedInstanceState);
         else web.loadUrl("file:///android_asset/index.html");
@@ -33,11 +32,25 @@ public class MainActivity extends Activity {
         Reminders.ensureChannel(this);
         Reminders.scheduleAll(this);
         VerseWidget.refreshAll(this);
+        askNotificationPermission();
+    }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        VerseWidget.refreshAll(this);
+    }
+
+    void askNotificationPermission() {
         if (Build.VERSION.SDK_INT >= 33
                 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
         }
+    }
+
+    boolean canNotify() {
+        return Build.VERSION.SDK_INT < 33
+                || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
     }
 
     @Override
@@ -48,23 +61,28 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        web.evaluateJavascript(
-            "(function(){var o=document.getElementById('ov');if(o&&o.classList.contains('on')){document.getElementById('ovClose').click();return 1}return 0})()",
-            r -> { if (!"1".equals(r)) finish(); });
+        web.evaluateJavascript("window.gtCloseOverlay?window.gtCloseOverlay():0", r -> {
+            if (!"1".equals(r)) finish();
+        });
     }
 
-    static class Bridge {
-        private final Context c;
-        Bridge(Context c) { this.c = c; }
-
-        @JavascriptInterface public String getReminders() { return Reminders.json(c); }
+    class Bridge {
+        @JavascriptInterface public String getReminders() { return Reminders.json(MainActivity.this); }
 
         @JavascriptInterface public void setReminder(int slot, int hour, int minute, boolean on) {
-            Reminders.set(c, slot, hour, minute, on);
+            Reminders.set(MainActivity.this, slot, hour, minute, on);
         }
 
         @JavascriptInterface public void testNotification() {
-            ReminderReceiver.notifyVerse(c, Verses.random());
+            if (canNotify()) ReminderReceiver.notifyVerse(MainActivity.this, Verses.random());
+            else runOnUiThread(MainActivity.this::askNotificationPermission);
+        }
+
+        @JavascriptInterface public String getStreakStart() { return Streak.start(MainActivity.this); }
+
+        @JavascriptInterface public void setStreakStart(String ymd) {
+            Streak.setStart(MainActivity.this, ymd);
+            VerseWidget.refreshAll(MainActivity.this);
         }
     }
 }

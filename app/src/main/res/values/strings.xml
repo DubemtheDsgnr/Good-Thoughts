@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Good Thoughts</string>
-    <string name="widget_name">Good thought of the day</string>
-    <string name="widget_title">Good thought of the day</string>
-    <string name="widget_desc">A good thought on growth, habits and consistency every day. Tap Next for another.</string>
-    <string name="next">Next</string>
+    <string name="widget_name">Thought of the day</string>
+    <string name="widget_desc">A good thought, a scripture below it, and your streak. Updates every day.</string>
+    <string name="streak_name">Streak</string>
+    <string name="streak_desc">Your streak and this week at a glance.</string>
+    <string name="next">Next thought</string>
 </resources>

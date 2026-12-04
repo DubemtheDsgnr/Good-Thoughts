@@ -4,127 +4,194 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Good Thoughts</title>
-
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url(fonts/inter-400.woff2) format("woff2")}
-@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url(fonts/inter-600.woff2) format("woff2")}
-@font-face{font-family:Inter;font-weight:700;font-style:normal;font-display:swap;src:url(fonts/inter-700.woff2) format("woff2")}
-/* VOICE: tender, steady, hopeful; a friend with an open Bible
-   IDEA: a morning walk through green hills with a pocket card of verses
-   PICTURE: a sunrise hillside with a tree, and the verse card resting on it; a plant that grows with clean days
-   COLOUR and TYPE: green on white, deep green ink, sun yellow accent; Inter throughout
-   LAYOUT: one calm column, card first, help button, reminders, growing plant, my thoughts */
-:root{color-scheme:light;--bg:#ffffff;--sky:#e8f5ec;--card:#ffffff;--ink:#14261b;--soft:#5d6f63;--acc:#1f8a4c;--acc2:#14613a;--sun:#f4c64e;--onacc:#fff;--line:#e3ece5}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-400.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-600.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(fonts/inter-700.woff2) format("woff2")}
+/* VOICE: calm, sleek, encouraging
+   IDEA: a daily pocket companion: one thought, one scripture, one streak
+   PICTURE: sunrise hills behind a week streak, then the thought card
+   COLOUR and TYPE: green on near white, warm amber only for the streak flame; Inter throughout
+   LAYOUT: header band, thought card, scripture card, reset button, then streak, reminders, saved; tab bar */
+:root{color-scheme:light;--bg:#f6faf7;--card:#fff;--ink:#14261b;--soft:#5d6f63;--acc:#1f8a4c;--deep:#14613a;--mint:#eef8f1;--line:#e3ece5;--amber:#f59e0b}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:560px;margin:0 auto;padding:0 max(4vw,16px)}
-h2{font:700 21px/1.2 Inter,system-ui,sans-serif;margin:0 0 6px}
-p.sub{color:var(--soft);margin:0 0 14px;font-size:15px}
-button,input,select{font:inherit;font-size:16px}
-.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--acc);background:#fff;color:var(--acc);font-weight:600;cursor:pointer}
-.btn.fill{background:var(--acc);color:var(--onacc)}
-.btn:focus-visible,input:focus-visible,select:focus-visible,.chip:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-section.blk{background:var(--card);border-radius:22px;padding:20px;margin-top:16px;border:1px solid var(--line);box-shadow:0 10px 30px -24px rgba(20,60,35,.5)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffc93c;outline-offset:2px}
+.card{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 1px 0 var(--line),0 16px 32px -24px rgba(20,60,35,.45)}
+h2{font-size:19px;line-height:1.2;margin:0;font-weight:700}
+.sub{color:var(--soft);font-size:14px;margin:4px 0 0}
+.btn{min-height:44px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.fill{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.sm{min-height:36px;padding:0 12px;font-size:13px;border-radius:999px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
 <style>
-.hero{position:relative;background:linear-gradient(180deg,#ffffff 0%,var(--sky) 55%,var(--bg) 100%);padding-top:18px}
-.scene{display:block;width:100%;height:auto;max-height:230px}
-.hero h1{font:700 32px/1.05 Inter,system-ui,sans-serif;margin:0 0 2px;text-wrap:balance}
-.hero .date{color:var(--soft);font-size:15px;margin:0}
-.brand{display:flex;align-items:center;gap:14px;margin-bottom:6px}
-.brand .logo{flex:none;width:56px;height:56px;border-radius:16px;box-shadow:0 8px 18px -8px rgba(20,97,58,.6)}
-.birds path{animation:fly 9s ease-in-out infinite alternate}
-@keyframes fly{to{transform:translate(18px,-6px)}}
+.head{position:relative;background:linear-gradient(180deg,#fff 0%,#e6f4ea 100%);overflow:hidden;padding-bottom:84px}
+.hills{position:absolute;left:0;bottom:0;width:100%;height:86px}
+.top{position:relative;display:flex;align-items:center;gap:12px;padding-top:24px}
+.top .logo{flex:none;width:40px;height:40px;border-radius:12px}
+.top h1{margin:0;font-size:20px;line-height:1.1;font-weight:700}
+.top .date{margin:3px 0 0;font-size:13px;color:var(--soft)}
+.pill{flex:none;margin-left:auto;display:flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 10px;border-radius:999px;background:#fff;border:0;box-shadow:0 4px 14px -6px rgba(20,60,35,.35);color:var(--ink);font-size:14px;font-weight:700;text-decoration:none}
+.week{position:relative;display:flex;justify-content:space-between;margin-top:18px}
+.day{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--soft)}
+.dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.75);border:1.5px dashed #b9cfbf}
+.dot.done{background:var(--acc);border:0}
+.dot.today{background:#fff;border:2.5px solid var(--acc)}
+.day.is-today{color:var(--deep);font-weight:700}
 </style>
-<header class="hero">
-  <div class="wrap"><div class="brand"><svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Good Thoughts logo"><defs><clipPath id="lc"><rect width="64" height="64" rx="16"/></clipPath></defs><g clip-path="url(#lc)"><rect width="64" height="64" fill="#1f8a4c"/><g stroke="#ffd58a" stroke-width="3" stroke-linecap="round"><path d="M32 22v-6M19 27l-4-4M45 27l4-4M13 38H7M51 38h6"/></g><circle cx="32" cy="40" r="12" fill="#ffc93c"/><path d="M0 46Q32 34 64 46V64H0Z" fill="#e9f6ec"/><path d="M32 54C32 47 36 43 43 42C43 49 39 54 32 54Z" fill="#1f8a4c"/><path d="M32 54C34 50 37 47 40 45" stroke="#14613a" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M32 54V49" stroke="#14613a" stroke-width="1.6" stroke-linecap="round"/></g></svg><div><h1>Good Thoughts</h1><p class="date" id="date"></p></div></div></div>
-  <svg class="scene" viewBox="0 0 600 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs>
-      <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#f4c64e"/><stop offset="1" stop-color="#f4c64e" stop-opacity="0"/></radialGradient>
-      <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3b4"/><stop offset="1" stop-color="#93cc85"/></linearGradient>
-      <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6dbb6a"/><stop offset="1" stop-color="#4fa458"/></linearGradient>
-      <linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a9150"/><stop offset="1" stop-color="#287a40"/></linearGradient>
-    </defs>
-    <circle cx="430" cy="112" r="92" fill="url(#sun)"/>
-    <circle cx="430" cy="112" r="34" fill="#fbd862"/>
-    <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M372 112h-30M488 112h30M430 54V30M389 71l-17-17M471 71l17-17"/></g>
-    <g class="birds" fill="none" stroke="#14613a" stroke-width="2" stroke-linecap="round"><path d="M120 60q8-8 16 0q8-8 16 0"/><path d="M168 42q6-6 12 0q6-6 12 0"/></g>
-    <path d="M0 150Q120 95 250 130T520 118T600 125V230H0Z" fill="url(#h1)"/>
-    <path d="M0 175Q150 130 300 168T600 160V230H0Z" fill="url(#h2)"/>
-    <path d="M300 230Q330 200 360 190T430 170" fill="none" stroke="#f5ecc8" stroke-width="10" stroke-linecap="round" opacity=".85"/>
-    <path d="M0 205Q180 175 340 200T600 195V230H0Z" fill="url(#h3)"/>
-    <g transform="translate(110 118)">
-      <rect x="-5" y="20" width="10" height="56" rx="3" fill="#7a5233"/>
-      <ellipse cx="0" cy="78" rx="28" ry="5" fill="#000" opacity=".12"/>
-      <circle cx="-18" cy="16" r="22" fill="#4a9a50"/><circle cx="18" cy="14" r="24" fill="#3f8a4c"/><circle cx="0" cy="-6" r="28" fill="#5fae5c"/>
-      <circle cx="-6" cy="-14" r="10" fill="#8fd07e" opacity=".7"/>
-    </g>
-    <g fill="#fff"><circle cx="210" cy="196" r="3"/><circle cx="470" cy="205" r="3"/><circle cx="540" cy="188" r="2.5"/></g>
-    <g fill="#f4c64e"><circle cx="210" cy="196" r="1.3"/><circle cx="470" cy="205" r="1.3"/></g>
-  </svg>
+<header class="head" id="top">
+  <svg class="hills" viewBox="0 0 390 86" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="300" cy="44" r="40" fill="#ffe7a0" opacity=".55"/><circle cx="300" cy="44" r="18" fill="#fbd862"/><path d="M0 56Q80 26 170 46T390 40V86H0Z" fill="#cfe9c8"/><path d="M0 70Q100 48 200 66T390 62V86H0Z" fill="#8fcb88"/><path d="M0 80Q120 66 230 78T390 76V86H0Z" fill="#4fa458"/><rect x="58" y="44" width="6" height="30" rx="2" fill="#7a5233"/><circle cx="52" cy="42" r="13" fill="#4a9a50"/><circle cx="70" cy="40" r="14" fill="#3f8a4c"/><circle cx="61" cy="30" r="16" fill="#5fae5c"/></svg>
+  <div class="wrap">
+    <div class="top">
+      <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Good Thoughts logo"><defs><clipPath id="lc"><rect width="64" height="64" rx="16"/></clipPath></defs><g clip-path="url(#lc)"><rect width="64" height="64" fill="#1f8a4c"/><g stroke="#ffd58a" stroke-width="3" stroke-linecap="round"><path d="M32 22v-6M19 27l-4-4M45 27l4-4M13 38H7M51 38h6"/></g><circle cx="32" cy="40" r="12" fill="#ffc93c"/><path d="M0 46Q32 34 64 46V64H0Z" fill="#e9f6ec"/><path d="M32 54C32 47 36 43 43 42C43 49 39 54 32 54Z" fill="#1f8a4c"/></g></svg>
+      <div><h1>Good Thoughts</h1><p class="date" id="date"></p></div>
+      <a class="pill" href="#streak"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 01-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9Z" fill="#f59e0b"/><path d="M12 13c1 2 3 3 3 5a3 3 0 01-6 0c0-2 2-3 3-5Z" fill="#ffd166"/></svg><span id="pillN">0 days</span></a>
+    </div>
+    <div class="week" id="week" aria-label="This week"></div>
+  </div>
 </header>
 
 <style>
-.card{position:relative;background:var(--card);border-radius:26px;padding:24px 22px 20px;margin-top:-34px;box-shadow:0 22px 44px -26px rgba(20,60,35,.55);border:1px solid var(--line);min-height:320px;display:flex;flex-direction:column}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;scrollbar-width:none}
-.chip{flex:none;min-height:36px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:#f4faf6;color:var(--acc2);font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-.card blockquote{margin:0;flex:1;font:600 clamp(21px,5.6vw,27px)/1.38 Inter,system-ui,sans-serif;text-wrap:pretty;transition:opacity .3s}
-.card blockquote.fade{opacity:0}
-.ref{margin-top:14px;font-weight:700;color:var(--acc);font-size:15px;min-height:22px}
-.ref small{font-weight:400;color:var(--soft)}
-.leaf{position:absolute;right:16px;top:-26px;width:56px;height:56px;border-radius:16px;box-shadow:0 8px 18px -8px rgba(20,97,58,.6)}
-.card .nav{display:flex;gap:10px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+.stack{display:flex;flex-direction:column;gap:12px;margin-top:-64px;position:relative}
+.lbl{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lbl b{font-size:12px;color:var(--acc)}
+.tag{font-size:12px;font-weight:600;color:var(--deep);background:var(--mint);padding:5px 10px;border-radius:999px}
+.quote{margin:14px 0 16px;font-size:clamp(22px,6vw,26px);line-height:1.28;font-weight:700;letter-spacing:-.3px;transition:opacity .25s;text-wrap:pretty}
+.fade{opacity:0}
+.acts{display:flex;gap:8px}.acts .fill{flex:1}
+.scrip{background:var(--mint);border-radius:22px;padding:18px 20px}
+.scrip .lbl span{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--deep)}
+.verse{margin:10px 0 6px;font-size:16px;line-height:1.5;font-weight:500;transition:opacity .25s}
+.ref{font-size:13px;font-weight:700;color:var(--acc)}
+.note{font-size:12px;color:var(--soft);margin:2px 4px 0}
+.sos{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:0;border-radius:18px;background:var(--ink);color:#fff;text-align:left}
+.sos .ic{flex:none;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;place-items:center}
+.sos b{display:block;font-size:16px}.sos small{display:block;font-size:13px;opacity:.7;margin-top:2px}
 </style>
-<div class="wrap">
-  <div class="card">
-    <svg class="leaf" viewBox="0 0 64 64" role="img" aria-label="Good Thoughts logo"><defs><clipPath id="lc2"><rect width="64" height="64" rx="16"/></clipPath></defs><g clip-path="url(#lc2)"><rect width="64" height="64" fill="#1f8a4c"/><g stroke="#ffd58a" stroke-width="3" stroke-linecap="round"><path d="M32 22v-6M19 27l-4-4M45 27l4-4M13 38H7M51 38h6"/></g><circle cx="32" cy="40" r="12" fill="#ffc93c"/><path d="M0 46Q32 34 64 46V64H0Z" fill="#e9f6ec"/><path d="M32 54C32 47 36 43 43 42C43 49 39 54 32 54Z" fill="#1f8a4c"/><path d="M32 54C34 50 37 47 40 45" stroke="#14613a" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M32 54V49" stroke="#14613a" stroke-width="1.6" stroke-linecap="round"/></g></svg>
-    <div class="chips" role="group" aria-label="Choose what to show">
-      <button class="chip" data-f="all" aria-pressed="true">All</button>
-      <button class="chip" data-f="nt" aria-pressed="false">New Testament</button>
-      <button class="chip" data-f="ps" aria-pressed="false">Psalms</button>
-      <button class="chip" data-f="pr" aria-pressed="false">Proverbs</button>
-      <button class="chip" data-f="th" aria-pressed="false">Good thoughts</button>
-    </div>
-    <blockquote id="thought">Finally, brothers, whatever things are true, whatever things are honourable, whatever things are just, whatever things are pure, whatever things are lovely, whatever things are of good report: if there is any virtue, and if there is any praise, think about these things.</blockquote>
-    <div class="ref" id="ref">Philippians 4:8</div>
-    <div class="nav">
-      <button class="btn" id="prev">Back</button>
-      <button class="btn" id="save">Keep this one</button>
-      <button class="btn fill" id="next">Next</button>
-    </div>
+<main class="wrap">
+  <div class="stack">
+    <section class="card" aria-labelledby="tl">
+      <div class="lbl"><b id="tl">Thought of the day</b><span class="tag" id="theme">Habits</span></div>
+      <p class="quote" id="thought"></p>
+      <div class="acts">
+        <button class="btn" id="saveT"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z" fill="none" stroke="#1f8a4c" stroke-width="2" stroke-linejoin="round"/></svg><span>Save</span></button>
+        <button class="btn fill" id="nextT">Next thought</button>
+      </div>
+    </section>
+
+    <section class="scrip" aria-labelledby="sl">
+      <div class="lbl"><span id="sl"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Z" fill="none" stroke="#14613a" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v14" stroke="#14613a" stroke-width="2"/></svg>Scripture</span>
+        <span style="display:flex;gap:6px"><button class="btn sm" id="saveV" style="border:0">Save</button><button class="btn sm" id="nextV" style="border:0">Next verse</button></span></div>
+      <p class="verse" id="verse"></p>
+      <span class="ref" id="vref"></span>
+    </section>
+    <p class="note">Scripture from the World English Bible (British Edition), public domain.</p>
+
+    <button class="sos" id="sosBtn">
+      <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="#ffc93c"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#ffc93c" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <span style="flex:1"><b>I'm struggling right now</b><small>A 2 minute reset with God's word</small></span>
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
   </div>
-  <p class="sub" style="font-size:13px;margin:10px 4px 0">Scripture from the World English Bible (British Edition), public domain.</p>
-</div>
 
 <style>
-.sos{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;margin-top:16px;border:0;border-radius:20px;background:var(--acc2);color:#fff;text-align:left;padding:14px 18px;cursor:pointer}
-.sos b{display:block;font:700 18px/1.2 Inter,system-ui,sans-serif}
-.sos small{display:block;font-size:14px;opacity:.85;margin-top:3px}
-.sos svg{flex:none;width:42px;height:42px}
-.ov{position:fixed;inset:0;background:linear-gradient(180deg,#ffffff,#eef8f1);z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;overflow-y:auto}
-.ov.on{display:flex}
-.breath{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#fff3b0,#93cc85);display:grid;place-items:center;font:600 20px Inter,system-ui,sans-serif;color:var(--ink);transform:scale(.7);transition:transform 4s ease-in-out;box-shadow:0 0 0 14px rgba(31,138,76,.14)}
-.breath.big{transform:scale(1.05)}
-.ov h2{margin-top:26px;max-width:440px}
-.ovv{font:500 17px/1.45 Inter,system-ui,sans-serif;max-width:440px;margin:4px auto 12px;color:var(--acc2)}
-.steps{text-align:left;max-width:420px;margin:8px auto 20px;padding-left:22px}
-.steps li{margin:6px 0}
+.sec{margin-top:24px}
+.streakrow{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;margin-top:10px}
+.plant{width:110px;height:128px}
+.plant .lf{transform-box:fill-box;transform-origin:bottom center;transition:opacity .5s,transform .5s}
+.plant .lf.off{opacity:0;transform:scale(.3)}
+.big{font-size:clamp(44px,12vw,54px);line-height:1;font-weight:700;color:var(--acc);letter-spacing:-1px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.small{font-size:12px;color:var(--soft);margin:12px 0 0}
 </style>
-<div class="wrap">
-  <button class="sos" id="sosBtn">
-    <svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#1f8a4c" stroke="#ffffff" stroke-opacity=".35"/><path d="M21 9v4M21 29v4M9 21h4M29 21h4" stroke="#f4c64e" stroke-width="2.5" stroke-linecap="round"/><circle cx="21" cy="21" r="7" fill="#f4c64e"/></svg>
-    <span><b>I'm struggling right now</b><small>A 2 minute reset with God's word</small></span>
-  </button>
-</div>
+  <section class="card sec" id="streak" aria-labelledby="stl">
+    <h2 id="stl">Your streak</h2>
+    <div class="streakrow">
+      <svg class="plant" viewBox="0 0 120 140" aria-hidden="true">
+        <ellipse cx="60" cy="132" rx="38" ry="5" fill="#000" opacity=".08"/>
+        <path d="M34 100h52l-6 32H40Z" fill="#c9784a"/><rect x="30" y="94" width="60" height="10" rx="3" fill="#d98c5c"/>
+        <path d="M60 96C60 76 61 56 60 22" stroke="#3f8a4c" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <g id="leaves"></g><circle id="bloom" cx="60" cy="20" r="0" fill="#f4c64e"/>
+      </svg>
+      <div>
+        <div class="big" id="days">0</div>
+        <p class="sub" id="since" style="margin:6px 0 10px">Start whenever you're ready.</p>
+        <div class="row"><button class="btn fill" id="startDay">Start today</button><button class="btn" id="reset">Reset</button></div>
+      </div>
+    </div>
+    <p class="small">Your plant grows a leaf for each day. "A righteous man falls seven times and rises up again." Proverbs 24:16</p>
+  </section>
+
+<style>
+.slot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.slot label{display:flex;gap:12px;align-items:center;font-weight:600;min-height:44px}
+.slot input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}
+.slot input[type=time],select{min-height:44px;padding:6px 10px;border-radius:12px;border:1.5px solid var(--line);font:16px Inter,sans-serif;color:var(--ink);background:#fff}
+</style>
+  <section class="card sec" id="reminders" aria-labelledby="rl">
+    <h2 id="rl">Reminders</h2>
+    <p class="sub" id="remSub">A thought pops up on a timer while this page is open.</p>
+    <div id="remBody" style="margin-top:12px">
+      <div class="row">
+        <select id="every" aria-label="How often"><option value="15">Every 15 minutes</option><option value="30" selected>Every 30 minutes</option><option value="60">Every hour</option><option value="120">Every 2 hours</option></select>
+        <button class="btn fill" id="remBtn">Start reminders</button>
+      </div>
+    </div>
+    <p class="small" id="remNote">Off.</p>
+  </section>
+
+<style>
+.saved{list-style:none;padding:0;margin:12px 0 0}
+.saved li{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.saved li small{display:block;color:var(--acc);font-weight:700;font-size:12px;margin-top:3px}
+.add{display:flex;gap:8px;margin-top:12px}
+.add input{flex:1;min-height:46px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);font:16px Inter,sans-serif;color:var(--ink)}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:24px 0 12px}
+</style>
+  <section class="card sec" id="saved" aria-labelledby="svl">
+    <h2 id="svl">Saved</h2>
+    <p class="sub">Thoughts and verses you keep, plus your own reasons for doing this.</p>
+    <form class="add" id="addForm"><label style="flex:1;display:flex"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Add your own thought</span><input id="addIn" placeholder="Add your own thought or verse"></label><button class="btn fill">Add</button></form>
+    <ul class="saved" id="savedList"></ul>
+  </section>
+  <footer>Small steps, every day. You are not alone.</footer>
+</main>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;height:72px;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding-bottom:6px;z-index:5}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--soft);text-decoration:none;min-width:64px;min-height:44px;justify-content:center}
+.tabs a.on{color:var(--acc);font-weight:700}
+.toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,180%);width:min(92vw,480px);background:var(--ink);color:#fff;padding:14px 16px;border-radius:16px;font-size:15px;line-height:1.4;z-index:20;transition:transform .35s}
+.toast.on{transform:translate(-50%,0)}
+.toast small{display:block;color:#9fe0b5;font-weight:700;margin-top:4px}
+.ov{position:fixed;inset:0;background:linear-gradient(180deg,#fff,#eef8f1);z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;overflow-y:auto}
+.ov.on{display:flex}
+.breath{width:180px;height:180px;flex:none;border-radius:50%;background:radial-gradient(circle,#fff3b0,#93cc85);display:grid;place-items:center;font-size:20px;font-weight:700;transform:scale(.7);transition:transform 4s ease-in-out;box-shadow:0 0 0 16px rgba(31,138,76,.12)}
+.breath.big{transform:scale(1.05)}
+.ov h2{margin-top:28px;font-size:22px;line-height:1.3;max-width:420px}
+.ovv{font-size:16px;line-height:1.5;max-width:420px;margin:10px auto;color:var(--deep)}
+.steps{text-align:left;max-width:420px;width:100%;margin:8px auto 20px;padding:16px 16px 16px 36px;background:#fff;border:1px solid var(--line);border-radius:18px}
+.steps li{margin:5px 0}
+</style>
+<nav class="tabs" aria-label="Sections">
+  <a href="#top" class="on"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4Z" fill="currentColor"/></svg>Today</a>
+  <a href="#streak"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 01-12 0c0-3 2-4 3-6 0 2 1 3 2 3 0-4-1-5 1-8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Streak</a>
+  <a href="#reminders"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16c1-1 1-3 1-6a5 5 0 0110 0c0 3 0 5 1 6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 19a2 2 0 004 0" stroke="currentColor" stroke-width="2" fill="none"/></svg>Reminders</a>
+  <a href="#saved"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Saved</a>
+</nav>
+<div class="toast" id="toast" role="status"></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT">
   <div class="breath" id="breath">Breathe in</div>
   <h2 id="ovT">This feeling will pass. You don't have to act on it.</h2>
-  <p class="ovv" id="ovVerse">"God is faithful, who will not allow you to be tempted above what you are able, but will with the temptation also make the way of escape." <br><small>1 Corinthians 10:13</small></p>
+  <p class="ovv" id="ovVerse"></p>
   <p class="sub" id="ovCount">Follow the circle for a few breaths.</p>
   <ol class="steps" id="steps" hidden>
     <li>Stand up and change rooms, or step outside.</li>
@@ -137,246 +204,102 @@ section.blk{background:var(--card);border-radius:22px;padding:20px;margin-top:16
   <button class="btn fill" id="ovClose">I'm okay now</button>
 </div>
 
-<style>
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-select{min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
-.note{font-size:13px;color:var(--soft);margin:12px 0 0}
-.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);width:min(92vw,480px);background:#fff;color:var(--ink);border-left:6px solid var(--acc);padding:16px 18px;border-radius:18px;font:500 17px/1.4 Inter,system-ui,sans-serif;z-index:20;transition:transform .4s;box-shadow:0 14px 34px -12px rgba(20,60,35,.45)}
-.toast small{display:block;font:700 14px Inter,system-ui,sans-serif;color:var(--acc);margin-top:6px}
-.toast.on{transform:translate(-50%,0)}
-.bell{float:right;width:54px;height:54px;margin:-4px 0 0 10px}
-</style>
-<div class="wrap">
-  <section class="blk">
-    <svg class="bell" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="#ffffff"/><path d="M17 34c3-3 3-6 3-11a7 7 0 0114 0c0 5 0 8 3 11Z" fill="#f4c64e"/><circle cx="27" cy="37" r="3" fill="#1f8a4c"/><path d="M36 15q4 3 4 8M18 15q-4 3-4 8" stroke="#1f8a4c" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-    <h2>Reminders</h2>
-    <p class="sub">A verse or good thought pops up on a timer while this page is open.</p>
-    <div class="row">
-      <select id="every" aria-label="How often">
-        <option value="15">Every 15 minutes</option>
-        <option value="30" selected>Every 30 minutes</option>
-        <option value="60">Every hour</option>
-        <option value="120">Every 2 hours</option>
-      </select>
-      <button class="btn fill" id="remBtn">Start reminders</button>
-    </div>
-    <p class="note" id="remNote">Off. Tip: add this page to your home screen so it opens like an app.</p>
-  </section>
-</div>
-<div class="toast" id="toast" role="status"></div>
-
-<style>
-.streak{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
-.streak .n{font:600 clamp(40px,11vw,54px)/1 Inter,system-ui,sans-serif;color:var(--acc)}
-.plant{width:120px;height:140px}
-.plant .lf{transform-box:fill-box;transform-origin:bottom center;transition:opacity .5s,transform .5s}
-.plant .lf.off{opacity:0;transform:scale(.3)}
-</style>
-<div class="wrap">
-  <section class="blk">
-    <h2>Clean days</h2>
-    <div class="streak">
-      <svg class="plant" id="plant" viewBox="0 0 120 140" aria-hidden="true">
-        <ellipse cx="60" cy="132" rx="38" ry="5" fill="#000" opacity=".08"/>
-        <path d="M34 100h52l-6 32H40Z" fill="#c9784a"/><rect x="30" y="94" width="60" height="10" rx="3" fill="#d98c5c"/>
-        <path d="M60 96C60 76 61 56 60 22" stroke="#3f8a4c" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <g id="leaves"></g>
-        <circle id="bloom" cx="60" cy="20" r="0" fill="#f4c64e" style="transition:r .5s"/>
-      </svg>
-      <div>
-        <div class="n" id="days">0</div>
-        <div id="since" class="sub" style="margin:2px 0 10px">Start counting whenever you're ready.</div>
-        <div class="row"><button class="btn fill" id="startDay">Start today</button><button class="btn" id="reset">Reset</button></div>
-      </div>
-    </div>
-    <p class="note">Your plant grows a leaf for each clean day. "A righteous man falls seven times and rises up again." Proverbs 24:16</p>
-  </section>
-</div>
-
-<style>
-.mine{list-style:none;padding:0;margin:14px 0 0}
-.mine li{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-family:Inter,system-ui,sans-serif}
-.mine li button{flex:none;min-height:36px;padding:4px 12px;font-size:14px}
-input[type=text]{flex:1;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
-.book{float:right;width:60px;height:48px;margin-left:10px}
-footer{padding:28px 0 40px;text-align:center;color:var(--soft);font-size:13px}
-</style>
-<div class="wrap">
-  <section class="blk">
-    <svg class="book" viewBox="0 0 60 48" aria-hidden="true"><path d="M30 12C22 6 12 6 4 8v32c8-2 18-2 26 4Z" fill="#fff" stroke="#1f8a4c" stroke-width="2"/><path d="M30 12c8-6 18-6 26-4v32c-8-2-18-2-26 4Z" fill="#f4faf6" stroke="#1f8a4c" stroke-width="2"/><path d="M10 16h14M10 22h14M36 16h14M36 22h14" stroke="#a8d9b1" stroke-width="2" stroke-linecap="round"/><path d="M44 4v14l3-3 3 3V4" fill="#f4c64e"/></svg>
-    <h2>My verses and thoughts</h2>
-    <p class="sub">Add your own verses or reasons you're doing this. They join the rotation.</p>
-    <form class="row" id="addForm" style="clear:both"><input type="text" id="addIn" placeholder="e.g. I want to be someone my future family can trust" aria-label="New verse or thought"><button class="btn fill">Add</button></form>
-    <ul class="mine" id="mine"></ul>
-  </section>
-  <footer>Small steps, every day. You are not alone.</footer>
-</div>
-
 <script>
 {
-const V=[
-["nt","Finally, brothers, whatever things are true, whatever things are honourable, whatever things are just, whatever things are pure, whatever things are lovely, whatever things are of good report: if there is any virtue, and if there is any praise, think about these things.","Philippians 4:8"],
-["nt","No temptation has taken you except what is common to man. God is faithful, who will not allow you to be tempted above what you are able, but will with the temptation also make the way of escape, that you may be able to endure it.","1 Corinthians 10:13"],
-["nt","Blessed are the pure in heart, for they shall see God.","Matthew 5:8"],
-["nt","Don't be conformed to this world, but be transformed by the renewing of your mind.","Romans 12:2"],
-["nt","Flee from youthful lusts; but pursue righteousness, faith, love, and peace with those who call on the Lord out of a pure heart.","2 Timothy 2:22"],
-["nt","But I say, walk by the Spirit, and you won't fulfil the lust of the flesh.","Galatians 5:16"],
-["nt","Be subject therefore to God. But resist the devil, and he will flee from you.","James 4:7"],
-["nt","If we confess our sins, he is faithful and righteous to forgive us the sins, and to cleanse us from all unrighteousness.","1 John 1:9"],
-["nt","There is therefore now no condemnation to those who are in Christ Jesus.","Romans 8:1"],
-["nt","I can do all things through Christ, who strengthens me.","Philippians 4:13"],
-["nt","Watch and pray, that you don't enter into temptation. The spirit indeed is willing, but the flesh is weak.","Matthew 26:41"],
-["nt","Set your mind on the things that are above, not on the things that are on the earth.","Colossians 3:2"],
-["nt","Therefore if anyone is in Christ, he is a new creation. The old things have passed away. Behold, all things have become new.","2 Corinthians 5:17"],
-["nt","Let's not be weary in doing good, for we will reap in due season, if we don't give up.","Galatians 6:9"],
-["nt","Or don't you know that your body is a temple of the Holy Spirit which is in you, which you have from God? You are not your own, for you were bought with a price. Therefore glorify God in your body and in your spirit, which are God's.","1 Corinthians 6:19, 20"],
-["nt","Let's therefore draw near with boldness to the throne of grace, that we may receive mercy and may find grace for help in time of need.","Hebrews 4:16"],
-["ps","How can a young man keep his way pure? By living according to your word.","Psalm 119:9"],
-["ps","I have hidden your word in my heart, that I might not sin against you.","Psalm 119:11"],
-["ps","Create in me a clean heart, O God. Renew a right spirit within me.","Psalm 51:10"],
-["ps","Turn my eyes away from looking at worthless things. Revive me in your ways.","Psalm 119:37"],
-["ps","I will set no vile thing before my eyes.","Psalm 101:3"],
-["ps","God is our refuge and strength, a very present help in trouble.","Psalm 46:1"],
-["ps","As far as the east is from the west, so far has he removed our transgressions from us.","Psalm 103:12"],
-["ps","Search me, God, and know my heart. Try me, and know my thoughts. See if there is any wicked way in me, and lead me in the everlasting way.","Psalm 139:23, 24"],
-["ps","My help comes from the LORD, who made heaven and earth.","Psalm 121:2"],
-["pr","Keep your heart with all diligence, for out of it is the wellspring of life.","Proverbs 4:23"],
-["pr","Don't lust after her beauty in your heart, neither let her captivate you with her eyelids.","Proverbs 6:25"],
-["pr","Trust in the LORD with all your heart, and don't lean on your own understanding. In all your ways acknowledge him, and he will make your paths straight.","Proverbs 3:5, 6"],
-["pr","For a righteous man falls seven times and rises up again.","Proverbs 24:16"],
-["pr","Like a city that is broken down and without walls is a man whose spirit is without restraint.","Proverbs 25:28"],
-["th","Your mind is a garden. You decide what grows there.",""],
-["th","A thought is only a visitor. You don't have to offer it a seat.",""],
-["th","Urges rise like waves, peak, and fall. Ride this one out; it will pass in minutes.",""],
-["th","You are not your temptations. You are the one choosing.",""],
-["th","Respect people as whole persons, never as objects.",""],
-["th","Your future self is watching this moment. Make them proud.",""],
-["th","Replace, don't just resist. Go do something good with this energy.",""],
-["th","Loneliness, boredom and stress are often the real triggers. What do you actually need right now?",""],
-["th","Rest well, eat well, move your body. A tired mind is an easy target.",""],
-["th","Falling is not the end. Getting back up is the whole journey.",""],
-["th","Freedom feels better than any moment of pleasure ever did.",""],
-["th","Gratitude is a strong medicine. Name three good things in your life right now.",""],
-["th","You are becoming the person you want to be, one choice at a time.",""],
-["th","Growth is quiet. You won't see it daily, but you'll see it yearly.","Growth"],
-["th","Every small step forward still counts as forward.","Growth"],
-["th","Be a little better than yesterday. That is enough.","Growth"],
-["th","Roots grow in the dark before anything shows above ground.","Growth"],
-["th","Your past explains you; it does not define you.","Growth"],
-["th","Mistakes become lessons when you learn from them.","Growth"],
-["th","You are a work in progress, and progress is the point.","Growth"],
-["th","Seeds don't become trees overnight. Neither do people.","Growth"],
-["th","Comfort zones are pleasant, but nothing grows there.","Growth"],
-["th","Feed your mind with what you want to become.","Growth"],
-["th","Small habits, done daily, build a big life.","Habits"],
-["th","Make the good choice the easy choice.","Habits"],
-["th","Start so small you can't say no. Then keep going.","Habits"],
-["th","Change your routine, and you change your results.","Habits"],
-["th","Replace a bad habit; don't just remove it.","Habits"],
-["th","Plan your mornings and protect your nights.","Habits"],
-["th","What you repeat, you become.","Habits"],
-["th","Know your triggers, and prepare your response before they come.","Habits"],
-["th","Remove the temptation, and you remove half the battle.","Habits"],
-["th","Two minutes of a good habit beats zero minutes of a perfect plan.","Habits"],
-["th","Consistency beats intensity.","Consistency"],
-["th","Show up today, even if it's small.","Consistency"],
-["th","Don't break the chain. One more good day.","Consistency"],
-["th","Slow and steady still reaches the finish line.","Consistency"],
-["th","Motivation starts it; consistency finishes it.","Consistency"],
-["th","Missed a day? Never miss two.","Consistency"],
-["th","Little by little, a little becomes a lot.","Consistency"],
-["th","Discipline is remembering what you want most.","Consistency"],
-["th","The days you don't feel like it are the days that matter most.","Consistency"],
-["th","Be faithful in the little things. Big things are built from them.","Consistency"],
-["th","Good thoughts, good words, good deeds.","Good thoughts, words & deeds"],
-["th","Think it through, speak it kindly, do it well.","Good thoughts, words & deeds"],
-["th","Your words can build someone up today. Use them.","Good thoughts, words & deeds"],
-["th","Guard your thoughts; they become your words and your actions.","Good thoughts, words & deeds"],
-["th","Do one kind thing for someone today without telling anyone.","Good thoughts, words & deeds"],
-["th","Speak life over yourself and others.","Good thoughts, words & deeds"],
-["th","A clean mind sees people clearly and loves them well.","Good thoughts, words & deeds"],
-["th","Let what you think in private match who you are in public.","Good thoughts, words & deeds"],
-["th","Kind words cost nothing and are worth so much.","Good thoughts, words & deeds"],
-["th","Do good quietly. Heaven sees.","Good thoughts, words & deeds"]
-];
-const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const T=[["Growth is quiet. You won't see it daily, but you'll see it yearly.", "Growth"], ["Every small step forward still counts as forward.", "Growth"], ["Be a little better than yesterday. That is enough.", "Growth"], ["Roots grow in the dark before anything shows above ground.", "Growth"], ["Your past explains you; it does not define you.", "Growth"], ["Mistakes become lessons when you learn from them.", "Growth"], ["You are a work in progress, and progress is the point.", "Growth"], ["Seeds don't become trees overnight. Neither do people.", "Growth"], ["Comfort zones are pleasant, but nothing grows there.", "Growth"], ["Feed your mind with what you want to become.", "Growth"], ["Small habits, done daily, build a big life.", "Habits"], ["Make the good choice the easy choice.", "Habits"], ["Start so small you can't say no. Then keep going.", "Habits"], ["Change your routine, and you change your results.", "Habits"], ["Replace a bad habit; don't just remove it.", "Habits"], ["Plan your mornings and protect your nights.", "Habits"], ["What you repeat, you become.", "Habits"], ["Know your triggers, and prepare your response before they come.", "Habits"], ["Remove the temptation, and you remove half the battle.", "Habits"], ["Two minutes of a good habit beats zero minutes of a perfect plan.", "Habits"], ["Consistency beats intensity.", "Consistency"], ["Show up today, even if it's small.", "Consistency"], ["Don't break the chain. One more good day.", "Consistency"], ["Slow and steady still reaches the finish line.", "Consistency"], ["Motivation starts it; consistency finishes it.", "Consistency"], ["Missed a day? Never miss two.", "Consistency"], ["Little by little, a little becomes a lot.", "Consistency"], ["Discipline is remembering what you want most.", "Consistency"], ["The days you don't feel like it are the days that matter most.", "Consistency"], ["Be faithful in the little things. Big things are built from them.", "Consistency"], ["Good thoughts, good words, good deeds.", "Good thoughts, words & deeds"], ["Think it through, speak it kindly, do it well.", "Good thoughts, words & deeds"], ["Your words can build someone up today. Use them.", "Good thoughts, words & deeds"], ["Guard your thoughts; they become your words and your actions.", "Good thoughts, words & deeds"], ["Do one kind thing for someone today without telling anyone.", "Good thoughts, words & deeds"], ["Speak life over yourself and others.", "Good thoughts, words & deeds"], ["A clean mind sees people clearly and loves them well.", "Good thoughts, words & deeds"], ["Let what you think in private match who you are in public.", "Good thoughts, words & deeds"], ["Kind words cost nothing and are worth so much.", "Good thoughts, words & deeds"], ["Do good quietly. Heaven sees.", "Good thoughts, words & deeds"], ["Your mind is a garden. You decide what grows there.", "Strength"], ["A thought is only a visitor. You don't have to offer it a seat.", "Strength"], ["Urges rise like waves, peak, and fall. Ride this one out; it will pass in minutes.", "Strength"], ["You are not your temptations. You are the one choosing.", "Strength"], ["Respect people as whole persons, never as objects.", "Strength"], ["Your future self is watching this moment. Make them proud.", "Strength"], ["Replace, don't just resist. Go do something good with this energy.", "Strength"], ["Loneliness, boredom and stress are often the real triggers. What do you actually need right now?", "Strength"], ["Rest well, eat well, move your body. A tired mind is an easy target.", "Strength"], ["Falling is not the end. Getting back up is the whole journey.", "Strength"], ["Freedom feels better than any moment of pleasure ever did.", "Strength"], ["Gratitude is a strong medicine. Name three good things in your life right now.", "Strength"], ["You are becoming the person you want to be, one choice at a time.", "Strength"]];
+const V=[["Finally, brothers, whatever things are true, whatever things are honourable, whatever things are just, whatever things are pure, whatever things are lovely, whatever things are of good report: if there is any virtue, and if there is any praise, think about these things.", "Philippians 4:8"], ["No temptation has taken you except what is common to man. God is faithful, who will not allow you to be tempted above what you are able, but will with the temptation also make the way of escape, that you may be able to endure it.", "1 Corinthians 10:13"], ["Blessed are the pure in heart, for they shall see God.", "Matthew 5:8"], ["Don't be conformed to this world, but be transformed by the renewing of your mind.", "Romans 12:2"], ["Flee from youthful lusts; but pursue righteousness, faith, love, and peace with those who call on the Lord out of a pure heart.", "2 Timothy 2:22"], ["But I say, walk by the Spirit, and you won't fulfil the lust of the flesh.", "Galatians 5:16"], ["Be subject therefore to God. But resist the devil, and he will flee from you.", "James 4:7"], ["If we confess our sins, he is faithful and righteous to forgive us the sins, and to cleanse us from all unrighteousness.", "1 John 1:9"], ["There is therefore now no condemnation to those who are in Christ Jesus.", "Romans 8:1"], ["I can do all things through Christ, who strengthens me.", "Philippians 4:13"], ["Watch and pray, that you don't enter into temptation. The spirit indeed is willing, but the flesh is weak.", "Matthew 26:41"], ["Set your mind on the things that are above, not on the things that are on the earth.", "Colossians 3:2"], ["Therefore if anyone is in Christ, he is a new creation. The old things have passed away. Behold, all things have become new.", "2 Corinthians 5:17"], ["Let's not be weary in doing good, for we will reap in due season, if we don't give up.", "Galatians 6:9"], ["Let's therefore draw near with boldness to the throne of grace, that we may receive mercy and may find grace for help in time of need.", "Hebrews 4:16"], ["How can a young man keep his way pure? By living according to your word.", "Psalm 119:9"], ["I have hidden your word in my heart, that I might not sin against you.", "Psalm 119:11"], ["Create in me a clean heart, O God. Renew a right spirit within me.", "Psalm 51:10"], ["Turn my eyes away from looking at worthless things. Revive me in your ways.", "Psalm 119:37"], ["I will set no vile thing before my eyes.", "Psalm 101:3"], ["God is our refuge and strength, a very present help in trouble.", "Psalm 46:1"], ["As far as the east is from the west, so far has he removed our transgressions from us.", "Psalm 103:12"], ["Search me, God, and know my heart. Try me, and know my thoughts. See if there is any wicked way in me, and lead me in the everlasting way.", "Psalm 139:23, 24"], ["My help comes from the LORD, who made heaven and earth.", "Psalm 121:2"], ["Keep your heart with all diligence, for out of it is the wellspring of life.", "Proverbs 4:23"], ["Don't lust after her beauty in your heart, neither let her captivate you with her eyelids.", "Proverbs 6:25"], ["Trust in the LORD with all your heart, and don't lean on your own understanding. In all your ways acknowledge him, and he will make your paths straight.", "Proverbs 3:5, 6"], ["For a righteous man falls seven times and rises up again.", "Proverbs 24:16"], ["Like a city that is broken down and without walls is a man whose spirit is without restraint.", "Proverbs 25:28"]];
+const A=window.GoodThoughtsAndroid||null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let mine=ls.get('gt_mine',[]).map(x=>typeof x==='string'?{t:x,r:''}:x);
-let filt=ls.get('gt_filter','all');
-const pool=()=>{const all=V.map(v=>({c:v[0],t:v[1],r:v[2]})).concat(mine.map(m=>({c:'me',t:m.t,r:m.r||'My own'})));return filt==='all'?all:all.filter(x=>x.c===filt||(filt==='th'&&x.c==='me'))};
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const now=new Date();
-$('date').textContent=now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
-const dayIdx=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
-let cur=null,hist=[];
-function paint(x){$('thought').textContent=x.t;$('ref').innerHTML=x.c==='th'?'<small>'+esc(x.r||'A good thought')+'</small>':esc(x.r||'')}
-function show(x){cur=x;const q=$('thought');q.classList.add('fade');setTimeout(()=>{paint(x);q.classList.remove('fade')},180)}
-function rnd(){const p=pool();if(!p.length)return V.map(v=>({c:v[0],t:v[1],r:v[2]}))[0];let x,n=0;do{x=p[Math.floor(Math.random()*p.length)];n++}while(cur&&x.t===cur.t&&p.length>1&&n<20);return x}
-function setChips(){document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===filt))}
-document.querySelector('.chips').onclick=e=>{const f=e.target.dataset.f;if(!f)return;filt=f;ls.set('gt_filter',f);setChips();hist=[];show(rnd())};
-setChips();
-{const p=pool();cur=p[dayIdx%p.length]||rnd();paint(cur)}
-$('next').onclick=()=>{hist.push(cur);show(rnd())};
-$('prev').onclick=()=>{if(hist.length)show(hist.pop())};
-$('save').onclick=()=>{if(!mine.some(m=>m.t===cur.t)){mine.push({t:cur.t,r:cur.r});ls.set('gt_mine',mine);render()}$('save').textContent='Kept';setTimeout(()=>$('save').textContent='Keep this one',1500)};
+const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const ymd=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const parse=s=>{if(!s)return null;const p=String(s).split('-').map(Number);if(p.length!==3||p.some(isNaN))return null;return new Date(p[0],p[1]-1,p[2])};
+const dayN=Math.floor((today-new Date(today.getFullYear(),0,0))/864e5);
+$('date').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
 
-function render(){$('mine').innerHTML=mine.length?mine.map((m,k)=>`<li><span>${esc(m.t)}${m.r&&m.r!=='My own'?` <small style="color:var(--acc);font-family:Inter;font-weight:700">${esc(m.r)}</small>`:''}</span><button class="btn" data-k="${k}">Remove</button></li>`).join(''):'<li style="color:var(--soft);font-family:Inter">Nothing yet. Tap "Keep this one" on a verse you love.</li>'}
-$('mine').onclick=e=>{const k=e.target.dataset.k;if(k!==undefined){mine.splice(+k,1);ls.set('gt_mine',mine);render()}};
-$('addForm').addEventListener('submit',e=>{e.preventDefault();const v=$('addIn').value.trim();if(v){const m={t:v,r:''};mine.push(m);ls.set('gt_mine',mine);$('addIn').value='';render();show({c:'me',t:v,r:'My own'})}});
-render();
+/* thought and scripture */
+let saved=ls.get('gt_saved',null);
+if(!saved){saved=ls.get('gt_mine',[]).map(x=>typeof x==='string'?{t:x,r:''}:x);ls.set('gt_saved',saved)}
+let ti=(dayN*7)%T.length,vi=(dayN*5)%V.length;
+function swap(el,fn){el.classList.add('fade');setTimeout(()=>{fn();el.classList.remove('fade')},180)}
+function showT(){ $('thought').textContent=T[ti][0];$('theme').textContent=T[ti][1] }
+function showV(){ $('verse').textContent=V[vi][0];$('vref').textContent=V[vi][1] }
+showT();showV();
+const pick=(n,cur)=>{let x;do{x=Math.floor(Math.random()*n)}while(x===cur&&n>1);return x};
+$('nextT').onclick=()=>swap($('thought'),()=>{ti=pick(T.length,ti);showT()});
+$('nextV').onclick=()=>swap($('verse'),()=>{vi=pick(V.length,vi);showV()});
+function keep(t,r,btn){if(!saved.some(s=>s.t===t)){saved.unshift({t,r});ls.set('gt_saved',saved);renderSaved()}const sp=btn.querySelector('span')||btn;const o=sp.textContent;sp.textContent='Saved';setTimeout(()=>sp.textContent=o,1400)}
+$('saveT').onclick=()=>keep(T[ti][0],T[ti][1],$('saveT'));
+$('saveV').onclick=()=>keep(V[vi][0],V[vi][1],$('saveV'));
+function renderSaved(){$('savedList').innerHTML=saved.length?saved.map((s,k)=>`<li><span>${esc(s.t)}${s.r?`<small>${esc(s.r)}</small>`:''}</span><button class="btn sm" data-k="${k}">Remove</button></li>`).join(''):'<li style="color:var(--soft)">Nothing saved yet. Tap Save on a thought or verse you love.</li>'}
+$('savedList').onclick=e=>{const k=e.target.dataset.k;if(k!==undefined){saved.splice(+k,1);ls.set('gt_saved',saved);renderSaved()}};
+$('addForm').addEventListener('submit',e=>{e.preventDefault();const v=$('addIn').value.trim();if(v){saved.unshift({t:v,r:'My own'});ls.set('gt_saved',saved);$('addIn').value='';renderSaved()}});
+renderSaved();
 
-let tmr=null,tt=null;
-function toast(t,r){const el=$('toast');el.innerHTML=esc(t)+(r?`<small>${esc(r)}</small>`:'');el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),10000)}
-function remind(){const x=rnd();show(x);toast(x.t,x.r);try{if('Notification'in window&&Notification.permission==='granted')new Notification(x.r||'Good Thoughts',{body:x.t})}catch(e){}try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
-$('remBtn').onclick=async()=>{
-  if(tmr){clearInterval(tmr);tmr=null;$('remBtn').textContent='Start reminders';$('remNote').textContent='Off.';return}
-  try{if('Notification'in window&&Notification.permission==='default')await Notification.requestPermission()}catch(e){}
-  const m=+$('every').value;tmr=setInterval(remind,m*6e4);
-  $('remBtn').textContent='Stop reminders';
-  $('remNote').textContent=`On: a verse or thought every ${m<60?m+' minutes':m===60?'hour':m/60+' hours'} while this page stays open.`;
-  toast('Reminders are on. You’ve got this.','')};
-
+/* streak */
+function getStart(){let s=null;try{if(A)s=A.getStreakStart()}catch(e){}if(!s)s=ls.get('gt_start',null);return parse(s)?s:null}
+function setStart(s){ls.set('gt_start',s);try{if(A)A.setStreakStart(s)}catch(e){}}
+{const local=ls.get('gt_start',null);try{if(A&&!A.getStreakStart()&&parse(local))A.setStreakStart(local)}catch(e){}}
 const spots=[];for(let k=0;k<14;k++){const y=88-k*5,s=k%2?1:-1;spots.push({y,s,sz:10-Math.floor(k/4)})}
 $('leaves').innerHTML=spots.map((p,k)=>`<path class="lf off" data-k="${k}" d="M60 ${p.y}c${p.s*6} -${p.sz} ${p.s*16} -${p.sz+2} ${p.s*(18+p.sz)} -${p.sz-2}c-${p.s*4} ${p.sz} -${p.s*12} ${p.sz+2} -${p.s*(18+p.sz)} ${p.sz-2}Z" fill="${k%3?'#5fae5c':'#7cc46f'}"/>`).join('');
-function growPlant(n){document.querySelectorAll('#leaves .lf').forEach(l=>l.classList.toggle('off',+l.dataset.k>=Math.min(n,14)));$('bloom').setAttribute('r',n>=14?9:n>=7?5:0)}
-function streak(){const s=ls.get('gt_start',null);if(!s){$('days').textContent='0';$('since').textContent='Start counting whenever you’re ready.';growPlant(0);return}
-  const [y,mo,d]=s.split('-').map(Number);const st=new Date(y,mo-1,d),td=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  const n=Math.max(0,Math.round((td-st)/864e5));$('days').textContent=n;$('since').textContent=(n===1?'day':'days')+' since '+st.toLocaleDateString(undefined,{day:'numeric',month:'short'})+'. Keep going.';growPlant(Math.max(n,1))}
-const today=()=>`${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()}`;
-$('startDay').onclick=()=>{ls.set('gt_start',today());streak()};
-$('reset').onclick=()=>{ls.set('gt_start',today());streak();toast('Fresh start. His mercies are new every morning.','')};
+const check='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const flame='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c1 3 4 4 4 8a4 4 0 01-8 0c0-2 1-3 2-4 0 1 1 2 1 2 0-3 0-4 1-6Z" fill="#f59e0b"/></svg>';
+function streak(){
+  const st=parse(getStart());
+  const n=st?Math.max(0,Math.round((today-st)/864e5)):0;
+  let best=Math.max(ls.get('gt_best',0),n);ls.set('gt_best',best);
+  $('days').textContent=n;$('pillN').textContent=n+(n===1?' day':' days');
+  $('since').textContent=!st?'Start whenever you’re ready.':n===0?'Day one starts today. You’ve got this.':(n===1?'day':'days')+' since '+st.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'. Best: '+best+'.';
+  document.querySelectorAll('#leaves .lf').forEach(l=>l.classList.toggle('off',+l.dataset.k>=Math.min(Math.max(n,st?1:0),14)));
+  $('bloom').setAttribute('r',n>=14?9:n>=7?5:0);
+  const mon=new Date(today);mon.setDate(today.getDate()-((today.getDay()+6)%7));
+  const names=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  $('week').innerHTML=names.map((nm,k)=>{const d=new Date(mon);d.setDate(mon.getDate()+k);
+    const isT=+d===+today,done=st&&d>=st&&d<today;
+    return `<div class="day${isT?' is-today':''}">${nm}<span class="dot${done?' done':isT?' today':''}">${done?check:isT?flame:''}</span></div>`}).join('');
+}
+$('startDay').onclick=()=>{if(!getStart())setStart(ymd(today));streak();toast('Your streak has started. One day at a time.','')};
+$('reset').onclick=()=>{setStart(ymd(today));streak();toast('Fresh start. His mercies are new every morning.','')};
 streak();
 
-const sosV=V.filter(v=>['1 Corinthians 10:13','Psalm 46:1','James 4:7','Hebrews 4:16','Psalm 121:2','Galatians 5:16'].includes(v[2]));
+/* reminders */
+let tt=null,tmr=null;
+function toast(t,r){const el=$('toast');el.innerHTML=esc(t)+(r?`<small>${esc(r)}</small>`:'');el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),6000)}
+if(A){
+  const nm=['Morning','Afternoon','Night'];let r=[{h:7,m:0,on:true},{h:13,m:0,on:true},{h:21,m:0,on:true}];
+  try{r=JSON.parse(A.getReminders())}catch(e){}
+  const pad=x=>String(x).padStart(2,'0');
+  $('rl').textContent='Daily verse notifications';
+  $('remSub').textContent='Your phone shows a verse at these times every day, even when the app is closed.';
+  $('remBody').innerHTML=r.map((x,k)=>`<div class="slot"><label><input type="checkbox" data-s="${k}" ${x.on?'checked':''}>${nm[k]}</label><input type="time" aria-label="${nm[k]} time" data-t="${k}" value="${pad(+x.h)}:${pad(+x.m)}"></div>`).join('')+'<div class="row" style="margin-top:12px"><button class="btn" id="testN">Send a test notification</button></div>';
+  $('remNote').textContent='Saved automatically. To add the widgets, long press your home screen and tap Widgets.';
+  $('remBody').addEventListener('change',e=>{const k=e.target.dataset.s??e.target.dataset.t;if(k===undefined)return;const t=document.querySelector(`[data-t="${k}"]`).value.split(':');const on=document.querySelector(`[data-s="${k}"]`).checked;try{A.setReminder(+k,+t[0]||0,+t[1]||0,on)}catch(err){}toast(on?nm[k]+' verse set for '+t.join(':'):nm[k]+' verse turned off','')});
+  $('testN').onclick=()=>{try{A.testNotification()}catch(e){}};
+}else{
+  $('remBtn').onclick=()=>{
+    if(tmr){clearInterval(tmr);tmr=null;$('remBtn').textContent='Start reminders';$('remNote').textContent='Off.';return}
+    const m=+$('every').value;tmr=setInterval(()=>{const x=T[pick(T.length,-1)];toast(x[0],x[1])},m*6e4);
+    $('remBtn').textContent='Stop reminders';$('remNote').textContent='On while this page stays open.';toast('Reminders are on.','')};
+}
+
+/* tabs */
+const tabs=[...document.querySelectorAll('.tabs a')];
+const secs=['top','streak','reminders','saved'].map(id=>$(id));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);tabs.forEach((t,k)=>t.classList.toggle('on',k===i))}})},{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>io.observe(s));
+
+/* struggling reset */
+const sosV=V.filter(v=>['1 Corinthians 10:13','Psalm 46:1','James 4:7','Hebrews 4:16','Psalm 121:2','Galatians 5:16'].includes(v[1]));
 let bt=null;
-$('sosBtn').onclick=()=>{const v=sosV[Math.floor(Math.random()*sosV.length)];$('ovVerse').innerHTML='“'+esc(v[1])+'”<br><small>'+esc(v[2])+'</small>';
+$('sosBtn').onclick=()=>{const v=sosV[pick(sosV.length,-1)]||V[0];$('ovVerse').innerHTML='“'+esc(v[0])+'”<br><small style="font-weight:700">'+esc(v[1])+'</small>';
   $('ov').classList.add('on');$('steps').hidden=true;let c=0;const b=$('breath');
-  const cyc=()=>{b.classList.toggle('big');b.textContent=b.classList.contains('big')?'Breathe in':'Breathe out';c++;
-    $('ovCount').textContent=`Breath ${Math.ceil(c/2)} of 6`;
+  const cyc=()=>{b.classList.toggle('big');b.textContent=b.classList.contains('big')?'Breathe in':'Breathe out';c++;$('ovCount').textContent=`Breath ${Math.ceil(c/2)} of 6`;
     if(c>=12){clearInterval(bt);b.textContent='Well done';$('ovCount').textContent='Now pick one of these and do it right away:';$('steps').hidden=false}};
   cyc();bt=setInterval(cyc,4000);$('ovClose').focus()};
-$('ovClose').onclick=()=>{clearInterval(bt);$('ov').classList.remove('on');$('breath').classList.remove('big');show(rnd())};
-}
-</script>
-<script>
-{
-const A=window.GoodThoughtsAndroid;
-if(A){
-  const sec=document.getElementById('remBtn').closest('section');
-  const names=['Morning','Afternoon','Night'];
-  let r=[{h:7,m:0,on:true},{h:13,m:0,on:true},{h:21,m:0,on:true}];
-  try{r=JSON.parse(A.getReminders())}catch(e){}
-  const pad=n=>String(n).padStart(2,'0');
-  sec.querySelector('h2').textContent='Daily verse notifications';
-  sec.querySelector('p.sub').textContent='Your phone shows a verse at these times every day, even when the app is closed.';
-  const rows=r.map((x,k)=>'<div class="row" style="justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)"><label style="display:flex;gap:12px;align-items:center;font-weight:600;min-height:44px"><input type="checkbox" data-s="'+k+'" '+(x.on?'checked':'')+' style="width:22px;height:22px;accent-color:#1f8a4c">'+names[k]+'</label><input type="time" data-t="'+k+'" value="'+pad(+x.h)+':'+pad(+x.m)+'" style="min-height:44px;padding:6px 10px;border-radius:12px;border:1.5px solid var(--line);font-size:16px;color:var(--ink);background:#fff"></div>').join('');
-  sec.querySelector('.row').outerHTML='<div id="andRem">'+rows+'</div><div class="row" style="margin-top:12px"><button class="btn" id="testN">Send a test notification</button></div>';
-  document.getElementById('remNote').textContent='Saved automatically. Long press your home screen, tap Widgets, and add "Good thought of the day".';
-  const save=k=>{const t=document.querySelector('[data-t="'+k+'"]').value.split(':');const on=document.querySelector('[data-s="'+k+'"]').checked;A.setReminder(k,+t[0]||0,+t[1]||0,on);toast(on?names[k]+' verse set for '+t.join(':'):names[k]+' verse turned off','')};
-  document.getElementById('andRem').addEventListener('change',e=>{const k=e.target.dataset.s??e.target.dataset.t;if(k!==undefined)save(+k)});
-  document.getElementById('testN').onclick=()=>A.testNotification();
-  function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),3500)}
-}
+$('ovClose').onclick=()=>{clearInterval(bt);$('ov').classList.remove('on');$('breath').classList.remove('big')};
+window.gtCloseOverlay=()=>{if($('ov').classList.contains('on')){$('ovClose').click();return 1}return 0};
 }
 </script>
 </body>

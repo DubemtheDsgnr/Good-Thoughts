@@ -39,22 +39,27 @@ public final class Verses {
         {"Don't lust after her beauty in your heart, neither let her captivate you with her eyelids.", "Proverbs 6:25"},
         {"Trust in the LORD with all your heart, and don't lean on your own understanding. In all your ways acknowledge him, and he will make your paths straight.", "Proverbs 3:5, 6"},
         {"For a righteous man falls seven times and rises up again.", "Proverbs 24:16"},
-        {"Like a city that is broken down and without walls is a man whose spirit is without restraint.", "Proverbs 25:28"},
-        {"Your mind is a garden. You decide what grows there.", "Good thought"},
-        {"Urges rise like waves, peak, and fall. Ride this one out; it will pass in minutes.", "Good thought"},
-        {"Falling is not the end. Getting back up is the whole journey.", "Good thought"}
+        {"Like a city that is broken down and without walls is a man whose spirit is without restraint.", "Proverbs 25:28"}
     };
 
     static SharedPreferences prefs(Context c) {
         return c.getSharedPreferences("gt", Context.MODE_PRIVATE);
     }
 
-    /** Thought shown on the widget, as {text, theme}: changes every day, and moves on when Next is tapped. */
-    public static String[] forWidget(Context c) {
+    static int widgetIndex(Context c, int salt, int n) {
         int day = Calendar.getInstance().get(Calendar.DAY_OF_YEAR);
         int offset = prefs(c).getInt("widget_offset", 0);
-        int i = Math.floorMod(day * 7 + offset, Thoughts.ALL.length);
-        return Thoughts.ALL[i];
+        return Math.floorMod(day * salt + offset, n);
+    }
+
+    /** Thought shown on the widget, as {text, theme}: changes daily, and moves on when Next is tapped. */
+    public static String[] thoughtForWidget(Context c) {
+        return Thoughts.ALL[widgetIndex(c, 7, Thoughts.ALL.length)];
+    }
+
+    /** Scripture shown under the thought, as {text, reference}. */
+    public static String[] verseForWidget(Context c) {
+        return ALL[widgetIndex(c, 5, ALL.length)];
     }
 
     public static void nextForWidget(Context c) {
