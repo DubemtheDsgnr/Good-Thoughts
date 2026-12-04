@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Good Thoughts</string>
+    <string name="widget_name">Verse of the day</string>
+    <string name="widget_title">Verse of the day</string>
+    <string name="widget_desc">A new verse every day. Tap Next for another.</string>
+    <string name="next">Next</string>
+</resources>
