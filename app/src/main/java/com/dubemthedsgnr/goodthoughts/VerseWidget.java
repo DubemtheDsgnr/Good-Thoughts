@@ -50,8 +50,9 @@ public class VerseWidget extends AppWidgetProvider {
         int days = Streak.days(context);
 
         RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget);
-        v.setTextViewText(R.id.theme, thought[1]);
+        v.setTextViewText(R.id.theme, thought[2]);
         v.setTextViewText(R.id.thought, thought[0]);
+        v.setTextViewText(R.id.detail, thought[1]);
         v.setTextViewText(R.id.verse, verse[0]);
         v.setTextViewText(R.id.ref, verse[1]);
         if (days >= 0) {

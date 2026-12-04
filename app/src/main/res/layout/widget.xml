@@ -74,16 +74,27 @@
     <TextView
         android:id="@+id/thought"
         android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:fontFamily="@font/inter_bold"
+        android:lineSpacingMultiplier="1.1"
+        android:textColor="@color/ink"
+        android:textSize="17sp" />
+
+    <TextView
+        android:id="@+id/detail"
+        android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginTop="8dp"
-        android:gravity="center_vertical"
+        android:layout_marginTop="4dp"
         android:ellipsize="end"
-        android:maxLines="4"
-        android:fontFamily="@font/inter_bold"
-        android:lineSpacingMultiplier="1.12"
-        android:textColor="@color/ink"
-        android:textSize="19sp" />
+        android:maxLines="5"
+        android:fontFamily="@font/inter_regular"
+        android:lineSpacingMultiplier="1.15"
+        android:textColor="#FF3C4F43"
+        android:textSize="13sp" />
 
     <View
         android:layout_width="match_parent"
@@ -100,8 +111,8 @@
         android:maxLines="2"
         android:fontFamily="@font/inter_regular"
         android:lineSpacingMultiplier="1.1"
-        android:textColor="#FF3C4F43"
-        android:textSize="13sp" />
+        android:textColor="#FF5D6F63"
+        android:textSize="12sp" />
 
     <TextView
         android:id="@+id/ref"

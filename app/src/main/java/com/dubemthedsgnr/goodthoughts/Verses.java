@@ -52,7 +52,7 @@ public final class Verses {
         return Math.floorMod(day * salt + offset, n);
     }
 
-    /** Thought shown on the widget, as {text, theme}: changes daily, and moves on when Next is tapped. */
+    /** Thought shown on the widget, as {headline, detail, theme}: changes daily, and moves on when Next is tapped. */
     public static String[] thoughtForWidget(Context c) {
         return Thoughts.ALL[widgetIndex(c, 7, Thoughts.ALL.length)];
     }
