@@ -257,7 +257,47 @@ const V=[
 ["th","Falling is not the end. Getting back up is the whole journey.",""],
 ["th","Freedom feels better than any moment of pleasure ever did.",""],
 ["th","Gratitude is a strong medicine. Name three good things in your life right now.",""],
-["th","You are becoming the person you want to be, one choice at a time.",""]
+["th","You are becoming the person you want to be, one choice at a time.",""],
+["th","Growth is quiet. You won't see it daily, but you'll see it yearly.","Growth"],
+["th","Every small step forward still counts as forward.","Growth"],
+["th","Be a little better than yesterday. That is enough.","Growth"],
+["th","Roots grow in the dark before anything shows above ground.","Growth"],
+["th","Your past explains you; it does not define you.","Growth"],
+["th","Mistakes become lessons when you learn from them.","Growth"],
+["th","You are a work in progress, and progress is the point.","Growth"],
+["th","Seeds don't become trees overnight. Neither do people.","Growth"],
+["th","Comfort zones are pleasant, but nothing grows there.","Growth"],
+["th","Feed your mind with what you want to become.","Growth"],
+["th","Small habits, done daily, build a big life.","Habits"],
+["th","Make the good choice the easy choice.","Habits"],
+["th","Start so small you can't say no. Then keep going.","Habits"],
+["th","Change your routine, and you change your results.","Habits"],
+["th","Replace a bad habit; don't just remove it.","Habits"],
+["th","Plan your mornings and protect your nights.","Habits"],
+["th","What you repeat, you become.","Habits"],
+["th","Know your triggers, and prepare your response before they come.","Habits"],
+["th","Remove the temptation, and you remove half the battle.","Habits"],
+["th","Two minutes of a good habit beats zero minutes of a perfect plan.","Habits"],
+["th","Consistency beats intensity.","Consistency"],
+["th","Show up today, even if it's small.","Consistency"],
+["th","Don't break the chain. One more good day.","Consistency"],
+["th","Slow and steady still reaches the finish line.","Consistency"],
+["th","Motivation starts it; consistency finishes it.","Consistency"],
+["th","Missed a day? Never miss two.","Consistency"],
+["th","Little by little, a little becomes a lot.","Consistency"],
+["th","Discipline is remembering what you want most.","Consistency"],
+["th","The days you don't feel like it are the days that matter most.","Consistency"],
+["th","Be faithful in the little things. Big things are built from them.","Consistency"],
+["th","Good thoughts, good words, good deeds.","Good thoughts, words & deeds"],
+["th","Think it through, speak it kindly, do it well.","Good thoughts, words & deeds"],
+["th","Your words can build someone up today. Use them.","Good thoughts, words & deeds"],
+["th","Guard your thoughts; they become your words and your actions.","Good thoughts, words & deeds"],
+["th","Do one kind thing for someone today without telling anyone.","Good thoughts, words & deeds"],
+["th","Speak life over yourself and others.","Good thoughts, words & deeds"],
+["th","A clean mind sees people clearly and loves them well.","Good thoughts, words & deeds"],
+["th","Let what you think in private match who you are in public.","Good thoughts, words & deeds"],
+["th","Kind words cost nothing and are worth so much.","Good thoughts, words & deeds"],
+["th","Do good quietly. Heaven sees.","Good thoughts, words & deeds"]
 ];
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const $=id=>document.getElementById(id);
@@ -269,7 +309,7 @@ const now=new Date();
 $('date').textContent=now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
 const dayIdx=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
 let cur=null,hist=[];
-function paint(x){$('thought').textContent=x.t;$('ref').innerHTML=x.r?esc(x.r):'<small>A good thought</small>'}
+function paint(x){$('thought').textContent=x.t;$('ref').innerHTML=x.c==='th'?'<small>'+esc(x.r||'A good thought')+'</small>':esc(x.r||'')}
 function show(x){cur=x;const q=$('thought');q.classList.add('fade');setTimeout(()=>{paint(x);q.classList.remove('fade')},180)}
 function rnd(){const p=pool();if(!p.length)return V.map(v=>({c:v[0],t:v[1],r:v[2]}))[0];let x,n=0;do{x=p[Math.floor(Math.random()*p.length)];n++}while(cur&&x.t===cur.t&&p.length>1&&n<20);return x}
 function setChips(){document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===filt))}
@@ -331,7 +371,7 @@ if(A){
   sec.querySelector('p.sub').textContent='Your phone shows a verse at these times every day, even when the app is closed.';
   const rows=r.map((x,k)=>'<div class="row" style="justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)"><label style="display:flex;gap:12px;align-items:center;font-weight:600;min-height:44px"><input type="checkbox" data-s="'+k+'" '+(x.on?'checked':'')+' style="width:22px;height:22px;accent-color:#2f7d4f">'+names[k]+'</label><input type="time" data-t="'+k+'" value="'+pad(+x.h)+':'+pad(+x.m)+'" style="min-height:44px;padding:6px 10px;border-radius:12px;border:1.5px solid var(--line);font-size:16px;color:var(--ink);background:#fff"></div>').join('');
   sec.querySelector('.row').outerHTML='<div id="andRem">'+rows+'</div><div class="row" style="margin-top:12px"><button class="btn" id="testN">Send a test notification</button></div>';
-  document.getElementById('remNote').textContent='Saved automatically. Long press your home screen, tap Widgets, and add "Verse of the day".';
+  document.getElementById('remNote').textContent='Saved automatically. Long press your home screen, tap Widgets, and add "Good thought of the day".';
   const save=k=>{const t=document.querySelector('[data-t="'+k+'"]').value.split(':');const on=document.querySelector('[data-s="'+k+'"]').checked;A.setReminder(k,+t[0]||0,+t[1]||0,on);toast(on?names[k]+' verse set for '+t.join(':'):names[k]+' verse turned off','')};
   document.getElementById('andRem').addEventListener('change',e=>{const k=e.target.dataset.s??e.target.dataset.t;if(k!==undefined)save(+k)});
   document.getElementById('testN').onclick=()=>A.testNotification();

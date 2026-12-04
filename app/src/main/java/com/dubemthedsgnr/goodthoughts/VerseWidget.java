@@ -33,10 +33,10 @@ public class VerseWidget extends AppWidgetProvider {
     }
 
     static RemoteViews build(Context context) {
-        String[] verse = Verses.forWidget(context);
+        String[] thought = Verses.forWidget(context);
         RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget);
-        v.setTextViewText(R.id.verse, verse[0]);
-        v.setTextViewText(R.id.ref, verse[1]);
+        v.setTextViewText(R.id.verse, thought[0]);
+        v.setTextViewText(R.id.ref, thought[1]);
 
         Intent open = new Intent(context, MainActivity.class);
         PendingIntent openPi = PendingIntent.getActivity(context, 0, open,

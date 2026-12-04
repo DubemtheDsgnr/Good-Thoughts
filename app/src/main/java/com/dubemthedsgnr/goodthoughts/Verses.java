@@ -49,12 +49,12 @@ public final class Verses {
         return c.getSharedPreferences("gt", Context.MODE_PRIVATE);
     }
 
-    /** Verse shown on the widget: changes every day, and moves on when Next is tapped. */
+    /** Thought shown on the widget, as {text, theme}: changes every day, and moves on when Next is tapped. */
     public static String[] forWidget(Context c) {
         int day = Calendar.getInstance().get(Calendar.DAY_OF_YEAR);
         int offset = prefs(c).getInt("widget_offset", 0);
-        int i = Math.floorMod(day * 7 + offset, ALL.length);
-        return ALL[i];
+        int i = Math.floorMod(day * 7 + offset, Thoughts.ALL.length);
+        return Thoughts.ALL[i];
     }
 
     public static void nextForWidget(Context c) {

@@ -32,6 +32,7 @@ public class MainActivity extends Activity {
 
         Reminders.ensureChannel(this);
         Reminders.scheduleAll(this);
+        VerseWidget.refreshAll(this);
 
         if (Build.VERSION.SDK_INT >= 33
                 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {

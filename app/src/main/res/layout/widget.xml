@@ -58,9 +58,10 @@
             android:layout_weight="1"
             android:ellipsize="end"
             android:fontFamily="serif"
+            android:gravity="center_vertical"
             android:lineSpacingMultiplier="1.15"
             android:textColor="@color/ink"
-            android:textSize="16sp" />
+            android:textSize="18sp" />
 
         <TextView
             android:id="@+id/ref"
